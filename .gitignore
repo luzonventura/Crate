@@ -1,0 +1,47 @@
+# Credenciales: Sockseek lee la cuenta de un .conf. Crate la guarda en el Administrador de
+# credenciales y solo crea uno temporal mientras descarga, pero por si acaso nunca se sube.
+*.conf
+.env
+.env.*
+
+# Programas externos (Sockseek, ffmpeg): se descargan aparte, ver README
+tools/
+
+# Playlists exportadas y audio
+*.csv
+*.wav
+*.mp3
+*.flac
+*.aiff
+*.aif
+*.m4a
+*.opus
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+*.tsbuildinfo
+npm-debug.log*
+
+# Builds
+build/
+dist/
+
+# Registros
+*.log
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
