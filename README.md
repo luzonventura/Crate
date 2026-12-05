@@ -7,7 +7,7 @@
 <p align="center">Tu playlist de Spotify, en tu carpeta de música. En WAV y en su versión más larga.</p>
 
 <p align="center">
-  <a href="https://github.com/luzonventura/Crate/actions/workflows/ci.yml"><img src="https://github.com/luzonventura/Crate/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/luzonventura/Crate/actions/workflows/ci.yml"><img src="https://github.com/luzonventura/Crate/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-blue.svg" alt="Licencia: MIT" /></a>
   <img src="https://img.shields.io/badge/python-3.12-blue.svg" alt="Python 3.12" />
   <img src="https://img.shields.io/badge/plataforma-Windows-0078D6.svg" alt="Windows" />
