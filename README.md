@@ -89,11 +89,17 @@ ejecutable como artefacto (`Crate-windows`) en cada push.
 
 ```powershell
 cd backend
-uv run crate import "C:\ruta\a\mi-playlist.csv"   # importa la exportación de Exportify
-uv run crate status                              # cuántos tienes de la playlist
-uv run crate sync                                # descarga lo que falta
-uv run crate sync --limit 20 --from-end          # solo los 20 últimos que añadiste
-uv run crate sync --check                        # solo revisa tu carpeta, sin descargar
+
+# Importa la exportación de Exportify y mira cuántos tienes
+uv run crate import "C:\ruta\a\mi-playlist.csv"
+uv run crate status
+
+# Descarga lo que falta (o solo los 20 últimos que añadiste)
+uv run crate sync
+uv run crate sync --limit 20 --from-end
+
+# Solo revisa tu carpeta, sin descargar
+uv run crate sync --check
 ```
 
 La CLI usa los mismos datos y ajustes que la app.
