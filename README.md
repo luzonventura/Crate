@@ -106,6 +106,58 @@ La CLI usa los mismos datos y ajustes que la app.
 
 ## Cómo funciona
 
+Cada descarga recorre el motor de arriba abajo: lee la playlist, descarta lo que ya tienes, busca el resto en Soulseek y lo deja en WAV en tu carpeta.
+
+```mermaid
+flowchart TB
+    CSV[/"<b>Playlist de Spotify</b><br/>CSV de Exportify"/]
+    UI["<b>App de escritorio</b><br/>React en WebView2"]
+    CLI["<b>CLI</b><br/>crate sync"]
+
+    subgraph MOTOR["Motor de Crate"]
+        direction LR
+        PL["<b>1 · Playlist</b><br/>título limpio<br/>y versión"]
+        LIB["<b>2 · Tu carpeta</b><br/>qué tienes ya"]
+        ENG["<b>3 · Cuatro pasadas</b><br/>Extended · Más larga<br/>Original · MP3 320"]
+        CONV["<b>4 · A WAV</b><br/>ffmpeg,<br/>sin pérdida"]
+        PL --> LIB --> ENG --> CONV
+    end
+
+    SK["<b>Sockseek</b><br/>cliente de Soulseek"]
+    KEY["<b>Administrador de credenciales</b><br/>tu contraseña"]
+    NET(("<b>Red de</b><br/><b>Soulseek</b>"))
+    DATA[("<b>%LOCALAPPDATA%\Crate</b><br/>ajustes, registro y cachés")]
+    MUSIC[("<b>Tu carpeta de música</b><br/>Artistas - Título (Versión).wav")]
+
+    CSV -- "importar" --> PL
+    UI -- "puente pywebview" --> MOTOR
+    CLI --> MOTOR
+    MOTOR <-.-> DATA
+    ENG -- "lo que falta" --> SK
+    KEY -. "solo al descargar" .-> SK
+    SK <-- "búsqueda y descarga" --> NET
+    CONV -- "guarda" --> MUSIC
+    MUSIC -. "nombres y etiquetas" .-> LIB
+
+    classDef user fill:#fce7f3,stroke:#db2777,color:#1f2328,stroke-width:1.5px
+    classDef ui fill:#dbeafe,stroke:#2563eb,color:#1f2328,stroke-width:1.5px
+    classDef core fill:#ede9fe,stroke:#7c3aed,color:#1f2328,stroke-width:1.5px
+    classDef tool fill:#fef3c7,stroke:#d97706,color:#1f2328,stroke-width:1.5px
+    classDef store fill:#dcfce7,stroke:#16a34a,color:#1f2328,stroke-width:1.5px
+    classDef ext fill:#f3f4f6,stroke:#6b7280,color:#1f2328,stroke-width:1.5px
+
+    class CSV,MUSIC user
+    class UI,CLI ui
+    class PL,LIB,ENG,CONV core
+    class SK tool
+    class DATA,KEY store
+    class NET ext
+
+    style MOTOR fill:none,stroke:#7c3aed,stroke-width:1.5px,stroke-dasharray:6 4
+```
+
+<sub>Rosa: tu playlist y tu música · Azul: cómo lo usas · Violeta: el motor · Amarillo: Sockseek · Verde: lo que se guarda en tu equipo · Gris: la red.</sub>
+
 ### Lo que ya tienes
 
 Antes de buscar nada, Crate lee tu carpeta (nombres de archivo y etiquetas) y descarta lo que
