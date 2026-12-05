@@ -137,14 +137,14 @@ flowchart TB
     DATA[("<b>%LOCALAPPDATA%\Crate</b><br/>ajustes, registro y cachés")]
     MUSIC[("<b>Tu carpeta de música</b><br/>Artistas - Título (Versión).wav")]
 
-    CSV -- "importar" --> PL
-    UI -- "puente pywebview" --> MOTOR
+    CSV --> PL
+    UI --> MOTOR
     CLI --> MOTOR
     MOTOR <-.-> DATA
     ENG -- "lo que falta" --> SK
     KEY -. "solo al descargar" .-> SK
     SK <-- "búsqueda y descarga" --> NET
-    CONV -- "guarda" --> MUSIC
+    CONV --> MUSIC
     MUSIC -. "nombres y etiquetas" .-> LIB
 
     classDef user fill:#fce7f3,stroke:#db2777,color:#1f2328,stroke-width:1.5px
