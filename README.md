@@ -43,7 +43,7 @@ Crate guarda tus tracks y Wave te dice qué suena en un set.
 - Node.js 22 o superior (solo para compilar la interfaz)
 - `ffmpeg` y `ffprobe` en el PATH
 - [Sockseek](https://github.com/fiso64/sockseek), el cliente de Soulseek que hace las
-  búsquedas: copia `sockseek.exe` y su `LICENSE` en `tools\sockseek\`
+  búsquedas (lo descarga la instalación, abajo)
 - Una cuenta de Soulseek: si no tienes, basta con inventar un usuario y una contraseña, y se
   crea la primera vez que entras
 
@@ -56,6 +56,7 @@ npm ci
 npm run build
 cd ..\backend
 uv sync
+uv run python scripts/fetch_sockseek.py   # Sockseek en tools\sockseek\
 ```
 
 ## Uso
@@ -87,7 +88,9 @@ uv run python scripts/build_app.py --shortcuts
 
 Genera `backend\dist\Crate\` con `Crate.exe` (la app) y `crate-cli.exe` (la CLI), con Sockseek
 dentro, y crea accesos directos en Inicio y en el Escritorio. Sin `--shortcuts` solo construye;
-con `--with-ffmpeg` también incluye ffmpeg y ffprobe (unos 270 MB más).
+con `--with-ffmpeg` también incluye ffmpeg y ffprobe (unos 270 MB más). La
+[CI](https://github.com/luzonventura/Crate/actions/workflows/ci.yml) publica este mismo
+ejecutable como artefacto (`Crate-windows`) en cada push.
 
 ### CLI
 
@@ -123,8 +126,8 @@ npm run typecheck
 npm test
 ```
 
-Los tests de una descarga completa usan Sockseek en modo sin conexión y se omiten si no está en
-`tools\sockseek\`; los que convierten audio necesitan ffmpeg.
+Los tests de una descarga completa usan Sockseek en modo sin conexión (sin tocar la red de
+Soulseek) y se omiten si no está en `tools\sockseek\`; los que convierten audio necesitan ffmpeg.
 
 ### Estructura
 
@@ -132,7 +135,7 @@ Los tests de una descarga completa usan Sockseek en modo sin conexión y se omit
 |---------|-----------|
 | `backend/src/crate/` | El motor: playlist, tu carpeta, búsqueda, conversión y nombres. |
 | `backend/src/crate/app/` | La ventana (pywebview), el puente con la interfaz y el servidor local. |
-| `backend/scripts/` | Construir el ejecutable y regenerar el logo. |
+| `backend/scripts/` | Descargar Sockseek, construir el ejecutable y regenerar el logo. |
 | `backend/packaging/` | Configuración de PyInstaller. |
 | `frontend/src/` | La interfaz (React, TypeScript, Tailwind). |
 

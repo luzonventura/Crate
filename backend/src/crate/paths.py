@@ -56,8 +56,8 @@ def require_program(name: str) -> Path:
     path = find_program(name)
     if path is None:
         hints = {
-            "sockseek": "Descárgalo de github.com/fiso64/sockseek y déjalo en tools/sockseek/.",
-            "ffmpeg": "Instálalo y añádelo al PATH (o usa el ejecutable de Crate, que lo trae).",
+            "sockseek": "Descárgalo con `uv run python scripts/fetch_sockseek.py` en backend/.",
+            "ffmpeg": "Instálalo y añádelo al PATH (o construye Crate con --with-ffmpeg).",
             "ffprobe": "Viene con ffmpeg: instálalo y añádelo al PATH.",
         }
         raise MissingProgramError(f"No se encuentra {name}. {hints.get(name, '')}".strip())

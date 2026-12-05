@@ -1,7 +1,8 @@
-# CI de Crate: calidad y tests del backend y del frontend.
+# CI de Crate: calidad y tests del backend y del frontend, y build del ejecutable.
 # El backend corre en Windows porque es la plataforma de destino (rutas, Papelera,
-# Administrador de credenciales). Los tests de la descarga completa necesitan Sockseek en
-# tools/ (no está en el repositorio), así que en CI se omiten.
+# Administrador de credenciales). Sockseek no está en el repositorio: se descarga la versión
+# fijada con scripts/fetch_sockseek.py, y así también corren los tests de una descarga completa
+# (Sockseek en modo sin conexión, sin tocar la red de Soulseek).
 
 name: CI
 
@@ -35,11 +36,15 @@ jobs:
           enable-cache: true
           cache-dependency-glob: backend/uv.lock
 
+      # Los tests marcados `ffmpeg` necesitan ffmpeg/ffprobe; sin ellos se omiten.
       - name: Instalar ffmpeg
         run: choco install ffmpeg --no-progress -y
 
       - name: Dependencias
         run: uv sync --locked
+
+      - name: Sockseek
+        run: uv run python scripts/fetch_sockseek.py
 
       - name: Ruff (lint)
         run: uv run ruff check .
@@ -77,3 +82,44 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  build:
+    name: Ejecutable (PyInstaller)
+    needs: [backend, frontend]
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Dependencias
+        run: uv sync --locked
+
+      - name: Sockseek
+        run: uv run python scripts/fetch_sockseek.py
+
+      # Compila la interfaz (npm ci + build) y luego los ejecutables. Sin --shortcuts.
+      - name: Construir Crate
+        run: uv run python scripts/build_app.py
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Crate-windows
+          path: backend/dist/Crate
+          if-no-files-found: error
+          retention-days: 14

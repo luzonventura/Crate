@@ -25,7 +25,7 @@ SOCKSEEK = ROOT / "tools" / "sockseek" / "sockseek.exe"
 if not (FRONTEND / "index.html").is_file():
     raise SystemExit("Falta frontend/dist: ejecuta antes `npm run build` en frontend/.")
 if not SOCKSEEK.is_file():
-    raise SystemExit(f"Falta {SOCKSEEK}: descárgalo de github.com/fiso64/sockseek.")
+    raise SystemExit(f"Falta {SOCKSEEK}: ejecuta antes `uv run python scripts/fetch_sockseek.py`.")
 
 # Los programas externos van tal cual a la carpeta «bin» del paquete (ver crate.paths).
 tools = [(str(SOCKSEEK), "bin"), (str(SOCKSEEK.with_name("LICENSE")), "bin/sockseek-license")]
