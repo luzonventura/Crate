@@ -1,0 +1,8 @@
+# Finales de línea LF en el repositorio, sea cual sea el sistema.
+* text=auto eol=lf
+
+*.ico binary
+*.icns binary
+*.png binary
+*.tiff binary
+*.woff2 binary
