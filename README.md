@@ -109,6 +109,14 @@ La CLI usa los mismos datos y ajustes que la app.
 Cada descarga recorre el motor de arriba abajo: lee la playlist, descarta lo que ya tienes, busca el resto en Soulseek y lo deja en WAV en tu carpeta.
 
 ```mermaid
+---
+config:
+  markdownAutoWrap: false
+  flowchart:
+    htmlLabels: true
+    curve: basis
+    wrappingWidth: 400
+---
 flowchart TB
     CSV[/"<b>Playlist de Spotify</b><br/>CSV de Exportify"/]
     UI["<b>App de escritorio</b><br/>React en WebView2"]
