@@ -220,16 +220,16 @@ navegador con datos de ejemplo (añade `?fresh` a la URL para ver los primeros p
 Crate/
 ├── backend/                 Python 3.12 (uv)
 │   ├── src/crate/           El motor
-│   │   ├── playlist.py      Lee el CSV de Exportify y limpia títulos
+│   │   ├── playlist.py      CSV de Exportify y títulos limpios
 │   │   ├── library.py       Qué tracks tienes ya en tu carpeta
 │   │   ├── engine.py        Las cuatro pasadas de cada descarga
-│   │   ├── soulseek.py      Habla con Sockseek y sigue su progreso
-│   │   ├── audio.py         Análisis y conversión a WAV (ffmpeg)
-│   │   ├── naming.py        Qué se busca y cómo se llama cada archivo
-│   │   ├── overview.py      El estado de cada track que ve la app
-│   │   ├── store.py         Lo que Crate recuerda entre sesiones
-│   │   ├── settings.py      Ajustes y contraseña (fuera del disco)
-│   │   ├── paths.py         Dónde están los datos y los programas
+│   │   ├── soulseek.py      Sockseek y su progreso en directo
+│   │   ├── audio.py         Conversión a WAV con ffmpeg
+│   │   ├── naming.py        Búsquedas y nombres de archivo
+│   │   ├── overview.py      El estado de cada track en la app
+│   │   ├── store.py         Lo que recuerda entre sesiones
+│   │   ├── settings.py      Ajustes y contraseña
+│   │   ├── paths.py         Rutas de datos y programas
 │   │   ├── cli.py           La CLI
 │   │   └── app/             La app de escritorio
 │   │       ├── desktop.py   Ventana (pywebview + WebView2)
@@ -240,7 +240,7 @@ Crate/
 │   ├── tests/               Pytest
 │   ├── scripts/             Sockseek, ejecutable y logo
 │   └── packaging/           PyInstaller
-├── frontend/                React 19, TypeScript y Tailwind (Vite)
+├── frontend/                React 19, TypeScript y Tailwind
 │   └── src/
 │       ├── screens/         Biblioteca, Descargar y Ajustes
 │       ├── components/      Piezas de la interfaz
