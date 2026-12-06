@@ -216,13 +216,40 @@ navegador con datos de ejemplo (añade `?fresh` a la URL para ver los primeros p
 
 ### Estructura
 
-| Carpeta | Contenido |
-| ------- | --------- |
-| `backend/src/crate/` | El motor: playlist, tu carpeta, búsqueda, conversión y nombres |
-| `backend/src/crate/app/` | La ventana (pywebview), el puente con la interfaz y el servidor local |
-| `backend/scripts/` | Descargar Sockseek, construir el ejecutable y regenerar el logo |
-| `backend/packaging/` | Configuración de PyInstaller |
-| `frontend/src/` | La interfaz (React, TypeScript, Tailwind) |
+```text
+Crate/
+├── backend/                 Python 3.12 (uv)
+│   ├── src/crate/           El motor
+│   │   ├── playlist.py      Lee el CSV de Exportify y limpia títulos
+│   │   ├── library.py       Qué tracks tienes ya en tu carpeta
+│   │   ├── engine.py        Las cuatro pasadas de cada descarga
+│   │   ├── soulseek.py      Habla con Sockseek y sigue su progreso
+│   │   ├── audio.py         Análisis y conversión a WAV (ffmpeg)
+│   │   ├── naming.py        Qué se busca y cómo se llama cada archivo
+│   │   ├── overview.py      El estado de cada track que ve la app
+│   │   ├── store.py         Lo que Crate recuerda entre sesiones
+│   │   ├── settings.py      Ajustes y contraseña (fuera del disco)
+│   │   ├── paths.py         Dónde están los datos y los programas
+│   │   ├── cli.py           La CLI
+│   │   └── app/             La app de escritorio
+│   │       ├── desktop.py   Ventana (pywebview + WebView2)
+│   │       ├── bridge.py    API que llama la interfaz
+│   │       ├── sync.py      La descarga en segundo plano
+│   │       ├── server.py    Servidor local: interfaz y audio
+│   │       └── assets/      Logo e icono
+│   ├── tests/               Pytest
+│   ├── scripts/             Sockseek, ejecutable y logo
+│   └── packaging/           PyInstaller
+├── frontend/                React 19, TypeScript y Tailwind (Vite)
+│   └── src/
+│       ├── screens/         Biblioteca, Descargar y Ajustes
+│       ├── components/      Piezas de la interfaz
+│       ├── state/           Estado de la app
+│       ├── api/             Puente tipado y datos de ejemplo
+│       └── lib/             Formato y rutas
+├── .github/                 CI y Dependabot
+└── SECURITY.md              Modelo de amenazas
+```
 
 ### Datos
 
